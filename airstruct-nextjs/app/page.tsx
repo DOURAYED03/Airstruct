@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, TrendingUp, BookOpen } from "lucide-react";
 import { Btn } from "@/components/Btn";
 import { GeoBg } from "@/components/GeoBg";
-import { STATS } from "@/content/stats";
+import { getPartners, getStats } from "@/lib/sanity-data";
 
 export const metadata: Metadata = {
   title: "Accueil",
@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const stats = await getStats();
+  const partners = await getPartners();
+
   return (
     <main>
       <section
@@ -82,7 +85,7 @@ export default function HomePage() {
       <section className="py-20 bg-[#1a2744]" aria-label="Chiffres clés">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {STATS.map((s, i) => (
+            {stats.map((s, i) => (
               <div key={i} className="text-center py-4">
                 <p className="text-5xl font-black text-white tabular-nums">
                   {s.value}
@@ -115,6 +118,36 @@ export default function HomePage() {
               Blog <BookOpen size={14} />
             </Btn>
           </div>
+        </div>
+      </section>
+      <section className="py-20 bg-white border-t border-[#1a2744]/8" aria-label="Partenaires">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <span className="text-[#e63946] text-[10px] font-black uppercase tracking-widest">Partenaires</span>
+            <h2 className="text-2xl md:text-3xl font-black text-[#1a2744] mt-2">Ils nous font confiance</h2>
+          </div>
+
+          {partners.length === 0 ? (
+            <p className="text-center text-[#1a2744]/45 text-sm">Ajoutez des partenaires dans Sanity pour les afficher ici.</p>
+          ) : (
+            <div className="partner-marquee rounded-3xl border border-[#1a2744]/8 bg-[#f8f9fc] px-4 py-6 overflow-hidden">
+              <div className="partner-marquee-track flex w-max items-center gap-4">
+                {[...partners, ...partners].map((partner, index) => (
+                  <div
+                    key={`${partner.id}-${index}`}
+                    className="group flex min-w-[180px] items-center justify-center rounded-2xl border border-[#1a2744]/8 bg-white px-6 py-5 shadow-sm"
+                    title={partner.name}
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      className="max-h-10 w-auto object-contain opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </main>

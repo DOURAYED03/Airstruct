@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CASE_STUDIES } from "@/content/case-studies";
 import { CaseStudyDetail } from "@/components/CaseStudyDetail";
+import { getCaseStudyBySlug, getCaseStudySlugs } from "@/lib/sanity-data";
 
-export function generateStaticParams() {
-  return CASE_STUDIES.map((study) => ({ slug: study.slug }));
+export async function generateStaticParams() {
+  return getCaseStudySlugs();
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const study = CASE_STUDIES.find((s) => s.slug === params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const study = await getCaseStudyBySlug(params.slug);
   if (!study) return {};
 
   return {
@@ -23,8 +23,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function CaseStudyPage({ params }: { params: { slug: string } }) {
-  const study = CASE_STUDIES.find((s) => s.slug === params.slug);
+export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
+  const study = await getCaseStudyBySlug(params.slug);
   if (!study) notFound();
 
   return <CaseStudyDetail study={study} />;

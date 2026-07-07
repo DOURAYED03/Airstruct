@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, Target, Search, Share2, BarChart2, Globe, Briefcase, type LucideIcon } from "lucide-react";
 import { Btn } from "@/components/Btn";
 import { GeoBg } from "@/components/GeoBg";
-import { SERVICES_LIST } from "@/content/services";
+import { getServices } from "@/lib/sanity-data";
 
 export const metadata: Metadata = {
   title: "Nos Services",
@@ -20,7 +20,9 @@ const ICONS: Record<string, LucideIcon> = {
   Briefcase,
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getServices();
+
   return (
     <main>
       <section className="bg-[#f8f9fc] py-16 relative overflow-hidden">
@@ -40,8 +42,8 @@ export default function ServicesPage() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
-            {SERVICES_LIST.map((s, i) => {
-              const Icon = ICONS[s.icon];
+            {services.map((s, i) => {
+              const Icon = ICONS[s.icon ?? ""] ?? Briefcase;
               return (
                 <div
                   key={i}

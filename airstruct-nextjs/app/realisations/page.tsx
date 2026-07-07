@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { GeoBg } from "@/components/GeoBg";
 import { Btn } from "@/components/Btn";
 import { RealisationsGrid } from "@/components/RealisationsGrid";
-import { CASE_STUDIES } from "@/content/case-studies";
+import { getCaseStudies } from "@/lib/sanity-data";
 
 export const metadata: Metadata = {
   title: "Réalisations",
@@ -12,7 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/realisations" },
 };
 
-export default function RealisationsPage() {
+export default async function RealisationsPage() {
+  const caseStudies = await getCaseStudies();
+
   return (
     <main>
       <section className="bg-[#f8f9fc] py-16 relative overflow-hidden" aria-labelledby="real-heading">
@@ -28,7 +30,7 @@ export default function RealisationsPage() {
         </div>
       </section>
 
-      <RealisationsGrid caseStudies={CASE_STUDIES} />
+      <RealisationsGrid caseStudies={caseStudies} />
 
       <section className="py-16 bg-[#f8f9fc] border-t border-[#1a2744]/8 relative overflow-hidden">
         <GeoBg density="light" />

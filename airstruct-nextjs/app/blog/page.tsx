@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { CategoryBadge } from "@/components/Badges";
 import { BlogFilters } from "@/components/BlogFilters";
-import { BLOG_POSTS } from "@/content/blog-posts";
+import { getBlogPosts } from "@/lib/sanity-data";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -12,9 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getBlogPosts();
+
   // {{articles.featured}} — latest or manually pinned article from CMS
-  const featured = BLOG_POSTS[0];
+  const featured = posts[0];
+
+  if (!featured) {
+    return <main />;
+  }
 
   return (
     <main>
@@ -71,7 +77,7 @@ export default function BlogPage() {
       {/* Main content — filtering/pagination is client-side */}
       <section className="py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <BlogFilters posts={BLOG_POSTS} featuredId={featured.id} />
+          <BlogFilters posts={posts} featuredId={featured.id} />
         </div>
       </section>
     </main>

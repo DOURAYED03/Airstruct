@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { ArrowRight, Filter, Briefcase } from "lucide-react";
 import type { CaseStudy } from "@/content/types";
-import { CASE_INDUSTRIES } from "@/content/services";
 import { ProjectCard } from "@/components/ProjectCard";
 
 export function RealisationsGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
   const [filter, setFilter] = useState("Tous");
+  const industries = ["Tous", ...new Set(caseStudies.map((study) => study.industry).filter(Boolean))];
 
   const filtered = filter === "Tous" ? caseStudies : caseStudies.filter((p) => p.industry === filter);
 
@@ -17,7 +17,7 @@ export function RealisationsGrid({ caseStudies }: { caseStudies: CaseStudy[] }) 
       <section className="bg-white border-b border-[#1a2744]/8 py-5 sticky top-16 z-30" aria-label="Filtres par secteur">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center gap-2">
           <Filter size={14} className="text-[#1a2744]/35 mr-1" aria-hidden="true" />
-          {CASE_INDUSTRIES.map((ind) => (
+          {industries.map((ind) => (
             <button
               key={ind}
               onClick={() => setFilter(ind)}

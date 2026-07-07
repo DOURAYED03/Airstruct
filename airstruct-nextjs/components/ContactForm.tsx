@@ -9,18 +9,58 @@ const labelClass = "block text-[10px] font-black uppercase tracking-wider text-[
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [error, setError] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // TODO: wire this up to a real endpoint (API route, Formspree, Resend, etc.)
-    if (form.name && form.email && form.message) setSent(true);
+    if (status !== "idle") {
+      setStatus("idle");
+      setError("");
+    }
   };
 
-  if (sent) {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStatus("loading");
+    setError("");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim() || !emailRegex.test(form.email.trim())) {
+      setStatus("error");
+      setError("Veuillez renseigner un nom, une adresse email valide et un message.");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          message: form.message.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setStatus("error");
+        setError(data?.message || "Une erreur est survenue, veuillez réessayer");
+        return;
+      }
+
+      setForm({ name: "", email: "", company: "", message: "" });
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setError("Une erreur est survenue, veuillez réessayer");
+    }
+  };
+
+  if (status === "success") {
     return (
       <div className="border border-[#e63946]/15 bg-[#e63946]/4 rounded-2xl p-10 text-center">
         <div className="w-16 h-16 bg-[#e63946] rounded-full flex items-center justify-center mx-auto mb-5">
@@ -97,11 +137,15 @@ export function ContactForm() {
           className={`${inputClass} resize-none`}
         />
       </div>
+      {status === "error" && error ? (
+        <p className="text-sm text-[#e63946]">{error}</p>
+      ) : null}
       <button
         type="submit"
-        className="w-full bg-[#e63946] text-white py-3.5 rounded-lg font-black text-sm hover:bg-[#c62837] transition-colors inline-flex items-center justify-center gap-2"
+        disabled={status === "loading"}
+        className="w-full bg-[#e63946] text-white py-3.5 rounded-lg font-black text-sm hover:bg-[#c62837] transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
       >
-        Envoyer <ArrowRight size={15} />
+        {status === "loading" ? "Envoi en cours..." : <>Envoyer <ArrowRight size={15} /></>}
       </button>
     </form>
   );

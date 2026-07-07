@@ -4,10 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { Layers } from "lucide-react";
 import type { BlogPost } from "@/content/types";
-import { ALL_BLOG_CATEGORIES, POSTS_PER_PAGE } from "@/content/services";
 import { ArticleCard } from "@/components/ArticleCard";
 import { Pagination } from "@/components/Pagination";
-import { NewsletterWidget } from "@/components/NewsletterWidget";
+
+const POSTS_PER_PAGE = 6;
 
 function BlogEmptyState() {
   return (
@@ -19,8 +19,8 @@ function BlogEmptyState() {
       </div>
       <h3 className="text-xl font-bold text-[#1a2744] mb-2">Aucun article publié pour l&apos;instant</h3>
       <p className="text-[#1a2744]/50 text-sm max-w-sm leading-relaxed">
-        Notre équipe rédige actuellement les premiers articles. Revenez bientôt ou inscrivez-vous à notre newsletter
-        pour être notifié dès la première publication.
+        Notre équipe rédige actuellement les premiers articles. Revenez bientôt pour découvrir les premières
+        publications.
       </p>
     </div>
   );
@@ -29,11 +29,13 @@ function BlogEmptyState() {
 export function BlogFilters({ posts, featuredId }: { posts: BlogPost[]; featuredId: number }) {
   const [categoryFilter, setCategoryFilter] = useState("Tous");
   const [page, setPage] = useState(1);
+  const categories = ["Tous", ...new Set(posts.map((post) => post.category).filter(Boolean))];
+  const hideFeaturedPost = posts.length > 1;
 
   const filtered =
     categoryFilter === "Tous"
-      ? posts.filter((p) => p.id !== featuredId)
-      : posts.filter((p) => p.category === categoryFilter && p.id !== featuredId);
+      ? posts.filter((p) => (hideFeaturedPost ? p.id !== featuredId : true))
+      : posts.filter((p) => p.category === categoryFilter && (hideFeaturedPost ? p.id !== featuredId : true));
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
   const paginated = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
@@ -44,7 +46,7 @@ export function BlogFilters({ posts, featuredId }: { posts: BlogPost[]; featured
         {/* Category filter tabs */}
         <div className="flex flex-wrap items-center gap-2 mb-8 pb-6 border-b border-[#1a2744]/8">
           <span className="text-[#1a2744]/35 text-xs mr-1 hidden sm:block">Filtrer :</span>
-          {ALL_BLOG_CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => {
@@ -92,7 +94,7 @@ export function BlogFilters({ posts, featuredId }: { posts: BlogPost[]; featured
               <Layers size={10} /> Catégories
             </h2>
             <ul className="divide-y divide-[#1a2744]/6">
-              {ALL_BLOG_CATEGORIES.filter((c) => c !== "Tous").map((c) => {
+              {categories.filter((c) => c !== "Tous").map((c) => {
                 const count = posts.filter((p) => p.category === c).length;
                 return (
                   <li key={c}>
@@ -111,8 +113,6 @@ export function BlogFilters({ posts, featuredId }: { posts: BlogPost[]; featured
               })}
             </ul>
           </div>
-
-          <NewsletterWidget />
 
           <div className="bg-[#f8f9fc] border border-[#1a2744]/8 rounded-2xl p-5">
             <h2 className="text-[10px] font-black uppercase tracking-widest text-[#1a2744]/45 mb-4">Derniers articles</h2>

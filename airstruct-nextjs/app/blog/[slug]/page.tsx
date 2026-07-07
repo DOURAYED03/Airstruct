@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS } from "@/content/blog-posts";
 import { ArticleDetail } from "@/components/ArticleDetail";
+import { getBlogPostBySlug, getBlogPostSlugs, getBlogPosts } from "@/lib/sanity-data";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  return getBlogPostSlugs();
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const post = await getBlogPostBySlug(params.slug);
   if (!post) return {};
 
   return {
@@ -26,12 +26,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   };
 }
 
-export default function ArticlePage({ params }: { params: { slug: string } }) {
-  const post = BLOG_POSTS.find((p) => p.slug === params.slug);
+export default async function ArticlePage({ params }: { params: { slug: string } }) {
+  const [post, allPosts] = await Promise.all([getBlogPostBySlug(params.slug), getBlogPosts()]);
   if (!post) notFound();
 
-  const related = BLOG_POSTS.filter((p) => p.id !== post.id && p.category === post.category).slice(0, 3);
-  const fallbackRelated = related.length ? related : BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3);
+  const related = allPosts.filter((p) => p.id !== post.id && p.category === post.category).slice(0, 3);
+  const fallbackRelated = related.length ? related : allPosts.filter((p) => p.id !== post.id).slice(0, 3);
 
   return <ArticleDetail post={post} related={fallbackRelated} />;
 }

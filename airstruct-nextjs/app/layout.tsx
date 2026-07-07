@@ -3,27 +3,24 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { DEFAULT_META_DESCRIPTION, SITE_NAME, SITE_URL } from "@/content/site-config";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
-
-const SITE_URL = "https://www.airstruct.fr"; // TODO: replace with the real production domain
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AirStruct Consulting — Stratégie digitale, SEO & Réseaux Sociaux",
-    template: "%s | AirStruct Consulting",
+    default: `${SITE_NAME} — Stratégie digitale, SEO & Réseaux Sociaux`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "AirStruct Consulting accompagne les dirigeants dans leur transformation digitale : stratégie digitale, référencement SEO et réseaux sociaux, avec des résultats mesurables.",
+  description: DEFAULT_META_DESCRIPTION,
   keywords: ["conseil digital", "SEO", "référencement naturel", "réseaux sociaux", "stratégie digitale", "AirStruct"],
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: "AirStruct Consulting",
-    title: "AirStruct Consulting — Stratégie digitale, SEO & Réseaux Sociaux",
-    description:
-      "Cabinet de conseil digital basé à Paris : stratégie, SEO et réseaux sociaux pour des résultats mesurables.",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — Stratégie digitale, SEO & Réseaux Sociaux`,
+    description: DEFAULT_META_DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",

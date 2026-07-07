@@ -4,7 +4,6 @@ import type { BlogPost } from "@/content/types";
 import { CategoryBadge } from "@/components/Badges";
 import { GeoBg } from "@/components/GeoBg";
 import { ArticleCard } from "@/components/ArticleCard";
-import { NewsletterWidget } from "@/components/NewsletterWidget";
 
 export function ArticleDetail({ post, related }: { post: BlogPost; related: BlogPost[] }) {
   return (
@@ -197,7 +196,6 @@ export function ArticleDetail({ post, related }: { post: BlogPost; related: Blog
                 )}
               </ul>
             </div>
-            <NewsletterWidget />
           </div>
         </aside>
       </div>

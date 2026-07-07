@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const SITE_URL = "https://www.airstruct.fr"; // TODO: replace with the real production domain
+import { SITE_URL } from "@/content/site-config";
 
 export default function robots(): MetadataRoute.Robots {
   return {
