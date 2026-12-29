@@ -22,7 +22,7 @@ The website reads blog posts, case studies, services, statistics and partner dat
 
 ## Requirements
 
-- Node.js 20 or later.
+- Node.js 22.12 or later (required by the Sanity Studio).
 - npm.
 - A Sanity project for CMS-backed content.
 - A Resend account and verified sender domain to send contact-form emails.
