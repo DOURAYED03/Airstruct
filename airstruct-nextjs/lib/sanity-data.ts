@@ -5,6 +5,7 @@ type SanityImageAsset = {
   asset?: unknown;
   crop?: unknown;
   hotspot?: unknown;
+  url?: string;
 };
 
 type SanityAuthor = {
@@ -136,6 +137,14 @@ const partnersQuery = `*[_type == "partner"] | order(_createdAt asc) {
 function imageUrl(source: SanityImageAsset | null | undefined, width: number, height: number) {
   if (!source) return "";
 
+  // The current Sanity dataset also contains legacy image objects with a direct URL
+  // instead of an asset reference. Preserve those URLs instead of passing them to
+  // the Sanity image builder, which requires a valid asset reference.
+  if (typeof source.url === "string" && source.url.trim()) {
+    return source.url;
+  }
+
+  if (!source.asset) return "";
   return urlForImage(source).width(width).height(height).fit("crop").url();
 }
 

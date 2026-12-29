@@ -18,7 +18,7 @@ For the Next.js application:
 
 ```bash
 cd airstruct-nextjs
-npm install
+npm ci
 npm run dev
 ```
 
@@ -39,7 +39,7 @@ Before running `santy/`, inspect its own README and package manifest for its run
 - [ ] Describe the responsibilities and relationship of each sub-project
 - [ ] Add screenshots and a verified demo URL
 - [ ] Document environment variables and deployment
-- [ ] Add automated checks for each application
+- [x] Add GitHub Actions lint and production-build checks for `airstruct-nextjs/`
 
 ## Author
 
