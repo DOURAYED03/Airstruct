@@ -27,9 +27,18 @@ export function ContactForm() {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim() || !emailRegex.test(form.email.trim())) {
+    if (
+      !form.name.trim() ||
+      form.name.trim().length > 120 ||
+      !form.email.trim() ||
+      form.email.trim().length > 254 ||
+      !emailRegex.test(form.email.trim()) ||
+      form.company.trim().length > 160 ||
+      !form.message.trim() ||
+      form.message.trim().length > 5000
+    ) {
       setStatus("error");
-      setError("Veuillez renseigner un nom, une adresse email valide et un message.");
+      setError("Vérifiez les champs : nom (120 caractères max.), email valide, entreprise (160 max.) et message (5 000 max.).");
       return;
     }
 
@@ -40,6 +49,7 @@ export function ContactForm() {
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
+          company: form.company.trim(),
           message: form.message.trim(),
         }),
       });
@@ -84,6 +94,7 @@ export function ContactForm() {
             name="name"
             type="text"
             required
+            maxLength={120}
             value={form.name}
             onChange={handleChange}
             placeholder="Jean Dupont"
@@ -100,6 +111,7 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            maxLength={254}
             value={form.email}
             onChange={handleChange}
             placeholder="jean@entreprise.fr"
@@ -116,6 +128,7 @@ export function ContactForm() {
           id="c-company"
           name="company"
           type="text"
+          maxLength={160}
           value={form.company}
           onChange={handleChange}
           placeholder="Nom de votre société"
@@ -130,6 +143,7 @@ export function ContactForm() {
           id="c-message"
           name="message"
           required
+          maxLength={5000}
           rows={5}
           value={form.message}
           onChange={handleChange}

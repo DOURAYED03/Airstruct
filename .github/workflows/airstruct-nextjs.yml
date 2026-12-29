@@ -1,26 +1,29 @@
-name: Airstruct Next.js CI
+name: AirStruct CI
 
 on:
   pull_request:
     branches: [main]
     paths:
       - 'airstruct-nextjs/**'
+      - 'santy/**'
       - '.github/workflows/airstruct-nextjs.yml'
   push:
     branches: [main]
     paths:
       - 'airstruct-nextjs/**'
+      - 'santy/**'
       - '.github/workflows/airstruct-nextjs.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: airstruct-nextjs-ci-${{ github.workflow }}-${{ github.ref }}
+  group: airstruct-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  quality:
+  website:
+    name: Next.js website
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,7 +35,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: airstruct-nextjs/package-lock.json
 
@@ -43,4 +46,27 @@ jobs:
         run: npm run lint
 
       - name: Build Next.js application
+        run: npm run build
+
+  sanity-studio:
+    name: Sanity Studio
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: santy/my-sanity-project
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: santy/my-sanity-project/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build Sanity Studio
         run: npm run build
