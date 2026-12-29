@@ -16,7 +16,7 @@ The website reads this content through its Sanity client in `airstruct-nextjs/li
 
 ## Requirements
 
-- Node.js 20 or later.
+- Node.js 22.12 or later (required by Sanity Studio 6).
 - npm.
 - Access to the configured Sanity project and dataset.
 
