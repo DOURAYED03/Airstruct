@@ -1,9 +1,46 @@
-# Sanity Clean Content Studio
+# AirStruct Content Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open-source real-time content editing environment connected to the Sanity backend.
+Sanity Studio 6 workspace for managing the editorial content used by the AirStruct Consulting website.
 
-Now you can do the following things:
+## Content types
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- [Join the Sanity community](https://www.sanity.io/community/join?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+The Studio defines schemas for:
+
+- Blog posts
+- Case studies
+- Services
+- Partners
+- Statistics
+
+The website reads this content through its Sanity client in `airstruct-nextjs/lib/`.
+
+## Requirements
+
+- Node.js 20 or later.
+- npm.
+- Access to the configured Sanity project and dataset.
+
+## Local development
+
+```bash
+npm ci
+npm run dev
+```
+
+The Studio configuration currently targets the `production` dataset of the AirStruct Sanity project. The project ID in `sanity.config.ts` and `sanity.cli.ts` is public project configuration; it is not an API token.
+
+## Available scripts
+
+```bash
+npm run dev
+npm run build
+npm run deploy
+npm run deploy-graphql
+npm run start
+```
+
+## Deployment
+
+Run `npm run deploy` when you are ready to publish the Studio to Sanity. Make sure your Sanity account has the appropriate project permissions before deploying.
+
+Do not commit Sanity API tokens or other private credentials.
