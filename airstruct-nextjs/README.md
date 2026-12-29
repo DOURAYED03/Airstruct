@@ -12,7 +12,7 @@ The public-facing AirStruct Consulting website, built with **Next.js 14 App Rout
 
 ## Requirements
 
-- Node.js 20 or later.
+- Node.js 22.12 or later (also works with the website's Next.js version).
 - npm.
 
 ## Local development
