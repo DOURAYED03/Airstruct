@@ -5,7 +5,7 @@ import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
   name: 'default',
-  title: 'My Sanity Project',
+  title: 'AirStruct Content Studio',
 
   projectId: 'p6m48afz',
   dataset: 'production',
